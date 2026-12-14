@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falklands/Malvinas: Two Claims, One War</title>
+<style>
+:root{
+  --ink:#1E2B38; --sea:#2F6F8F; --sea-l:#DCEBF2; --sand:#F5EFE2; --paper:#FFFDF8;
+  --rust:#B5532E; --uk:#6A4C93; --ar:#1F8174; --fi:#B97E14; --line:#D8CFBD; --muted:#5B6672;
+  --e1:#7A8B5B; --e2:#8C6A4A; --e3:#4F7A9A; --e4:#6B6B8F; --e5:#B5532E; --e6:#5C8577; --e7:#B97E14; --e8:#2F6F8F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+h2{font-size:1.75rem;color:var(--ink)}
+h3{font-size:1.2rem}
+a{color:var(--sea)}
+button{font:inherit;cursor:pointer}
+header.hero{background:var(--ink);color:#fff;padding:36px 20px 28px;text-align:center}
+.hero .kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:#BFD3DE}
+.hero h1{font-size:2.3rem;margin:.25em 0}
+.hero .q{font-family:Cambria,Georgia,serif;font-size:1.2rem;max-width:760px;margin:12px auto 0;background:rgba(255,255,255,.08);border-left:5px solid var(--fi);padding:12px 16px;text-align:left}
+.hero .by{margin-top:14px;font-size:.9rem;color:#BFD3DE}
+nav.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px 8px;-webkit-overflow-scrolling:touch}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:20px;font-size:.92rem;font-weight:bold}
+nav.top a:hover,nav.top a:focus{background:var(--sea-l)}
+main{max-width:1060px;margin:0 auto;padding:0 14px 40px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:22px 0;scroll-margin-top:60px}
+.lead{font-size:1.05rem;color:var(--muted);margin-top:-.2em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.8rem}h2{font-size:1.45rem}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.fact{background:var(--sea-l);border-radius:10px;padding:10px 12px;text-align:center}
+.fact b{display:block;font-family:Cambria,Georgia,serif;font-size:1.6rem;color:var(--sea)}
+.fact span{font-size:.85rem}
+/* glossary term */
+.g{border:0;border-bottom:2px dotted var(--sea);cursor:help;color:inherit;background:none;padding:0;font:inherit;text-align:left}
+.g:focus{outline:2px solid var(--sea);outline-offset:1px}
+#tip{position:absolute;z-index:50;max-width:280px;background:var(--ink);color:#fff;padding:10px 12px;border-radius:8px;font-size:.9rem;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}
+#tip b{color:#FFD98A}
+/* timeline */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:2px solid var(--c,#999);background:#fff;color:var(--ink);border-radius:18px;padding:4px 10px;font-size:.85rem}
+.chip.on{background:var(--c);color:#fff}
+.track{display:flex;gap:8px;overflow-x:auto;padding:10px 4px 14px;scroll-snap-type:x mandatory;border-bottom:3px solid var(--line);position:relative}
+.tdot{flex:0 0 auto;scroll-snap-align:center;border:none;border-radius:10px;padding:8px 10px;min-width:74px;background:#fff;box-shadow:inset 0 -5px 0 var(--c);border:1px solid var(--line);font-weight:bold;font-size:.9rem}
+.tdot small{display:block;font-weight:normal;font-size:.72rem;color:var(--muted)}
+.tdot.sel{background:var(--c);color:#fff;box-shadow:none}
+.tdot.sel small{color:#fff}
+.detail{margin-top:14px;border-left:8px solid var(--c,#999);background:#fff;border-radius:0 12px 12px 0;padding:14px 16px;min-height:150px}
+.detail .era{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.detail h3{margin:.2em 0 .3em}
+.pn{display:flex;justify-content:space-between;margin-top:10px}
+.btn{background:var(--ink);color:#fff;border:none;border-radius:8px;padding:8px 14px}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+/* map */
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.maptabs button{border:2px solid var(--sea);background:#fff;color:var(--sea);border-radius:8px;padding:6px 12px;font-weight:bold}
+.maptabs button.on{background:var(--sea);color:#fff}
+.mapwrap{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}}
+svg.map{width:100%;height:auto;background:#CFE4EE;border-radius:12px;border:1px solid var(--line);display:block}
+svg.map .land{fill:#EDE3CC;stroke:#9C8B67;stroke-width:1}
+svg.map .grat{stroke:#B6D2DF;stroke-width:1;fill:none}
+svg.map .mk{cursor:pointer}
+svg.map .mk circle{stroke:#fff;stroke-width:2}
+svg.map .mk text{font-size:13px;font-family:Arial,sans-serif;font-weight:bold;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+svg.map .mk.sel circle{stroke:var(--ink);stroke-width:3}
+svg.map .note{font-size:12px;fill:#46606E;font-family:Arial,sans-serif}
+svg.map .sea{font-size:15px;fill:#6E93A6;font-style:italic;font-family:Cambria,Georgia,serif}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.dist{margin-top:12px}
+.dist select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);max-width:100%}
+.dist .out{font-family:Cambria,Georgia,serif;font-size:1.3rem;color:var(--sea);margin-top:6px}
+table.dt{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:8px}
+table.dt td,table.dt th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+/* days */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin:10px 0}
+.day{border:none;border-radius:6px;padding:6px 0;font-size:.8rem;font-weight:bold;color:#fff;background:var(--c);opacity:.55}
+.day.key{opacity:1;outline:2px solid var(--ink);outline-offset:-2px}
+.day.sel{opacity:1;transform:scale(1.12);box-shadow:0 0 0 3px #FFD98A}
+input[type=range]{width:100%}
+.phase{display:inline-block;color:#fff;border-radius:12px;padding:2px 10px;font-size:.8rem;background:var(--c)}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{flex:1 1 150px;border:none;border-radius:10px 10px 0 0;padding:10px;font-weight:bold;color:#fff;background:var(--c);opacity:.6}
+.tabs button.on{opacity:1}
+.tabpanel{border:3px solid var(--c);border-radius:0 0 12px 12px;padding:16px;background:#fff}
+.tabpanel h4{font-family:Cambria,Georgia,serif;margin:.8em 0 .2em;color:var(--c)}
+.common{margin-top:14px;background:var(--sea-l);border-radius:12px;padding:14px 16px}
+/* quiz */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px}
+.opt:hover{border-color:var(--sea)}
+.opt.right{background:#E3F2EA;border-color:#2E8B57}
+.opt.wrong{background:#FBE7E1;border-color:var(--rust)}
+.fb{min-height:1.5em;font-weight:bold}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--sea);width:0;transition:width .3s}
+/* glossary list */
+dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+dl.gl div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+dl.gl dt{font-weight:bold;font-family:Cambria,Georgia,serif}
+dl.gl dd{margin:2px 0 0}
+ol.src li{margin-bottom:8px;font-size:.92rem;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+.warn{font-size:.85rem;color:var(--muted)}
+@media print{nav.top{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="kicker">Social Science Fair Project</div>
+  <h1>Falklands/Malvinas: Two Claims, One War</h1>
+  <div class="q"><b>Central question:</b> Why do two countries still claim the same islands, and what did the 1982 war change?</div>
+  <div class="by">By Marco Guzman &middot; Grade 6 &middot; Wildwood Middle School &middot; Ms. Ambrose</div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <a href="#intro">Start</a><a href="#timeline">Timeline</a><a href="#map">Map</a><a href="#days">74 Days</a><a href="#views">Three Perspectives</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a><a href="#sources">Sources</a>
+</nav>
+
+<main>
+<section id="intro">
+  <h2>The islands at a glance</h2>
+  <p class="lead">Tap or hover over any word with a dotted line to see what it means.</p>
+  <div id="introText"></div>
+  <div class="facts">
+    <div class="fact"><b>12,173</b><span>square km of land (4,700 sq mi)</span></div>
+    <div class="fact"><b>3,662</b><span>people (2021 census)</span></div>
+    <div class="fact"><b>about 480 km</b><span>east of Argentina (about 300 mi)</span></div>
+    <div class="fact"><b>12,686 km</b><span>from London (7,883 mi)</span></div>
+    <div class="fact"><b>74</b><span>days of war in 1982</span></div>
+    <div class="fact"><b>907</b><span>people killed in the war</span></div>
+  </div>
+  <p class="warn">Distances from London and to the mainland are straight-line distances worked out from map coordinates for this project.</p>
+</section>
+
+<section id="timeline">
+  <h2>Clickable timeline: 1500s to today</h2>
+  <p class="lead">Pick an era, then click a date to read what happened.</p>
+  <div class="chips" id="eraChips"></div>
+  <div class="track" id="track" role="list"></div>
+  <div class="detail" id="tDetail" aria-live="polite"></div>
+  <div class="pn"><button class="btn alt" id="tPrev">&larr; Earlier</button><button class="btn alt" id="tNext">Later &rarr;</button></div>
+</section>
+
+<section id="map">
+  <h2>Interactive map</h2>
+  <p class="lead">Click a dot to learn about a place. Use the distance tool to compare how far apart places are.</p>
+  <div class="maptabs"><button id="mA" class="on">South Atlantic</button><button id="mB">1982 sites on the islands</button></div>
+  <div class="mapwrap">
+    <div>
+      <svg class="map" id="svgmap" role="img" aria-label="Map"></svg>
+      <div class="legend" id="legend"></div>
+      <p class="warn">Map drawn by hand for this project from real coordinates. Coastlines are simplified. Some sea locations are approximate.</p>
+    </div>
+    <div>
+      <div class="card" id="mapInfo"><h3>Choose a place</h3><p>Click any dot on the map.</p></div>
+      <div class="card dist">
+        <h3>Distance tool</h3>
+        <label>From <select id="dA"></select></label><br>
+        <label>To <select id="dB"></select></label>
+        <div class="out" id="dOut"></div>
+        <p class="warn">Straight-line (great-circle) distance. Ships and planes often travel farther.</p>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin-top:16px">Key distances</h3>
+  <table class="dt" id="distTable"></table>
+</section>
+
+<section id="days">
+  <h2>The 74 days: April 2 to June 14, 1982</h2>
+  <p class="lead">Each square is one day. Squares with a dark outline had a major event. Colors show the phase of the war.</p>
+  <div class="legend" id="phaseLegend"></div>
+  <div class="days" id="dayGrid"></div>
+  <input type="range" id="daySlider" min="1" max="74" value="1" aria-label="Day of the war">
+  <div class="detail" id="dayDetail" aria-live="polite"></div>
+  <div class="pn"><button class="btn alt" id="dPrev">&larr; Day before</button><button class="btn alt" id="dNext">Next day &rarr;</button></div>
+</section>
+
+<section id="views">
+  <h2>Three perspectives</h2>
+  <p class="lead">Each group sees the same history differently. This project does not pick a side on who should rule the islands.</p>
+  <div class="tabs" id="vTabs"></div>
+  <div class="tabpanel" id="vPanel"></div>
+  <div class="common" id="common"></div>
+</section>
+
+<section id="quiz">
+  <h2>Test yourself: 10 questions</h2>
+  <div class="bar"><div id="qBar"></div></div>
+  <div class="qcard" id="qCard"></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <p class="lead">Hard words used in this project.</p>
+  <dl class="gl" id="glList"></dl>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="lead">Facts were checked against these sources in December 2026. Links need internet; the rest of this site works offline.</p>
+  <ol class="src" id="srcList"></ol>
+  <h3>Where sources disagree</h3>
+  <ul id="disagree"></ul>
+</section>
+</main>
+<footer>Falklands/Malvinas: Two Claims, One War &middot; Made by Marco Guzman, Wildwood Middle School &middot; All maps and charts drawn for this project.</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+/* ---------- Glossary ---------- */
+const GLOSS = {
+  "archipelago":"A group of islands close together.",
+  "sovereignty":"The right to rule a place. The country with sovereignty makes the final decisions there.",
+  "self-determination":"The idea that the people who live in a place should choose how they are governed.",
+  "territorial integrity":"The idea that a country's land should not be broken up or taken away.",
+  "garrison":"A group of soldiers placed in a town or fort to guard it.",
+  "colony":"A place ruled by a faraway country.",
+  "British Overseas Territory":"A place under British sovereignty that runs most of its own daily affairs.",
+  "junta":"A small group of military officers who rule a country after taking power.",
+  "dictatorship":"Rule by a leader or group that was not freely elected by the people.",
+  "conscript":"A person required by law to serve in the military.",
+  "task force":"A group of ships, aircraft and troops sent to do one mission.",
+  "exclusion zone":"An area of sea where a country warns that it may attack enemy ships or planes.",
+  "Exocet":"A French-made missile that flies low over the sea to hit ships.",
+  "amphibious landing":"Moving soldiers from ships onto a beach.",
+  "referendum":"A vote where all voters answer one question.",
+  "UN resolution":"A formal decision or request made by the United Nations.",
+  "decolonization":"The process of ending colonial rule.",
+  "diplomacy":"Solving problems between countries by talking and making deals.",
+  "surrender":"Officially giving up in a fight.",
+  "privateer":"A privately owned warship (or its captain) given permission by a government to attack enemy ships.",
+  "veteran":"A person who served in the military, often in a war.",
+  "continental shelf":"The shallow sea floor that stretches out from the edge of a continent.",
+  "Legislative Assembly":"The elected group that makes laws for the Falkland Islands.",
+  "ITLOS":"International Tribunal for the Law of the Sea. A court in Hamburg, Germany, that hears disputes about the oceans.",
+  "Kelper":"A nickname for Falkland Islanders. It comes from kelp, a seaweed that grows around the islands.",
+  "ceasefire":"An agreement to stop fighting."
+};
+const gl = (s) => s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, k, shown) =>
+  `<button type="button" class="g" data-term="${k}">${shown || k}</button>`);
+
+const tip = document.getElementById("tip");
+function showTip(el){
+  const k = el.dataset.term; if(!GLOSS[k]) return;
+  tip.innerHTML = `<b>${k}</b><br>${GLOSS[k]}`;
+  tip.style.display = "block";
+  const r = el.getBoundingClientRect();
+  let left = r.left + window.scrollX;
+  const maxLeft = window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8;
+  if(left > maxLeft) left = Math.max(8, maxLeft);
+  tip.style.left = left + "px";
+  tip.style.top = (r.bottom + window.scrollY + 6) + "px";
+}
+function hideTip(){ tip.style.display = "none"; }
+document.addEventListener("mouseover", e => { const g = e.target.closest(".g"); if(g) showTip(g); });
+document.addEventListener("mouseout", e => { if(e.target.closest(".g")) hideTip(); });
+document.addEventListener("focusin", e => { const g = e.target.closest(".g"); if(g) showTip(g); });
+document.addEventListener("focusout", e => { if(e.target.closest(".g")) hideTip(); });
+document.addEventListener("click", e => { const g = e.target.closest(".g"); if(g){ e.preventDefault(); showTip(g); } else hideTip(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") hideTip(); });
+
+/* ---------- Intro ---------- */
+document.getElementById("introText").innerHTML = gl(`
+<p>The Falkland Islands are an [[archipelago]] in the South Atlantic Ocean. In Spanish they are called the <i>Islas Malvinas</i>. The name you use can show which side you agree with, so this project says “Falklands/Malvinas” when the name itself is part of the argument.</p>
+<p>There are two big islands, East Falkland and West Falkland, plus hundreds of small ones. The capital is Stanley. No people lived there before Europeans arrived. Today the islands are a self-governing [[British Overseas Territory]]. Argentina says the islands belong to Argentina. This dispute over [[sovereignty]] led to a war in 1982.</p>`);
+
+/* ---------- Timeline ---------- */
+const ERAS = [
+  {id:1,name:"Sightings & first visitors",c:"var(--e1)"},
+  {id:2,name:"Rival empires",c:"var(--e2)"},
+  {id:3,name:"Independence & 1833",c:"var(--e3)"},
+  {id:4,name:"The long dispute",c:"var(--e4)"},
+  {id:5,name:"The 1982 war",c:"var(--e5)"},
+  {id:6,name:"Aftermath",c:"var(--e6)"},
+  {id:7,name:"2013 referendum",c:"var(--e7)"},
+  {id:8,name:"Today",c:"var(--e8)"}
+];
+const EV = [
+ {e:1,y:"1500s",t:"Early maps and possible sightings",d:"Spanish and Portuguese sailors explored the South Atlantic. Some early maps may show islands in this area. Historians still argue about who saw the islands first."},
+ {e:1,y:"1592",t:"First recorded sighting",d:"On August 14, 1592, English captain John Davis and the crew of the ship <i>Desire</i> were blown by a storm toward islands that were most likely the Falklands. The islands still celebrate August 14 as Falklands Day. Their motto, “Desire the Right,” honors his ship."},
+ {e:1,y:"1600",t:"A Dutch visit",d:"Dutch explorer Sebald de Weert visited in January 1600. For a long time some maps called the islands the Sebald Islands."},
+ {e:1,y:"1690",t:"First recorded landing",d:"On January 27, 1690, English captain John Strong of the <i>Welfare</i> made the first recorded landing. He named the channel between the two main islands Falkland Sound, after Viscount Falkland, a part-owner of his ship. The whole group later took that name."},
+ {e:2,y:"1764",t:"France builds the first settlement",d:"French explorer Louis Antoine de Bougainville founded Port Saint Louis on East Falkland and held a ceremony claiming the islands on April 5, 1764. Many settlers were Acadians from Canada. The French called the islands the Îles Malouines, after sailors from Saint-Malo, France. In Spanish this became <i>Malvinas</i>."},
+ {e:2,y:"1765",t:"Britain makes a claim",d:"In January 1765, British captain John Byron, who did not know the French were there, claimed the islands for King George III at Port Egmont on Saunders Island, off West Falkland."},
+ {e:2,y:"1766",t:"A British base",d:"Britain built a small settlement and [[garrison]] at Port Egmont."},
+ {e:2,y:"1767",t:"France hands its colony to Spain",d:"Spain objected to the French [[colony]]. On April 1, 1767, France handed Port Louis to Spain, which paid Bougainville back. Spain renamed it Puerto Soledad."},
+ {e:2,y:"1770",t:"Spain forces Britain out",d:"On June 10, 1770, a Spanish force from Buenos Aires made the British leave Port Egmont. Britain and Spain almost went to war. In January 1771 they agreed that Britain could return. Neither side gave up its claim."},
+ {e:2,y:"1774",t:"Britain leaves",d:"To save money, Britain pulled out of Port Egmont in May 1774. It left behind a flag and a plaque saying the islands still belonged to Britain. Spain stayed at Puerto Soledad."},
+ {e:2,y:"1811",t:"Spain leaves",d:"Spain withdrew its garrison in 1811 because of wars in Europe and revolutions in its American colonies. It also left a plaque claiming the islands. For years only sealers and whalers visited."},
+ {e:3,y:"1816",t:"Argentina declares independence",d:"On July 9, 1816, the United Provinces of the Río de la Plata (later Argentina) declared independence from Spain. Argentina says it inherited Spain's rights to the islands."},
+ {e:3,y:"1820",t:"Jewett raises a flag",d:"On November 6, 1820, David Jewett, an American-born [[privateer]] working for Buenos Aires, raised the flag of the United Provinces at Puerto Soledad and claimed the islands."},
+ {e:3,y:"1829",t:"Luis Vernet takes charge",d:"On June 10, 1829, Buenos Aires named businessman Luis Vernet the political and military commander of the islands. He gave his settlement the name Puerto Luis. Britain protested."},
+ {e:3,y:"1831",t:"The USS <i>Lexington</i> raid",d:"Vernet seized three American sealing ships. In response, the U.S. warship <i>Lexington</i> raided his settlement late in 1831. Many settlers left."},
+ {e:3,y:"1832",t:"A new garrison and a mutiny",d:"Buenos Aires sent a new commander, Esteban Mestivier, with a small garrison in late 1832. Soldiers mutinied and killed him."},
+ {e:3,y:"1833",t:"Britain returns",d:"On January 2, 1833, the British warship HMS <i>Clio</i>, under Captain John Onslow, arrived and told the Argentine garrison to leave. The British flag went up on January 3. The Argentine commander, José María Pinedo, left days later. Argentina calls this an illegal taking of its land. Britain calls it a return to islands it never gave up. Most of the few civilian residents stayed."},
+ {e:4,y:"1840s",t:"A British colony",d:"Britain set up a [[colony]] with a governor in the early 1840s. Settlers raised sheep. Many Islander families today trace their roots to these years. Stanley became the capital."},
+ {e:4,y:"1965",t:"The UN asks for talks",d:"On December 16, 1965, the UN General Assembly passed Resolution 2065 (94 votes for, none against, 14 abstaining). It said there was a dispute and asked Britain and Argentina to talk peacefully, keeping in mind the interests of the people of the islands. Talks went on for years without an agreement."},
+ {e:4,y:"1980",t:"The leaseback idea",d:"British minister Nicholas Ridley visited the islands to suggest a “leaseback” plan: Argentina would get sovereignty, and Britain would rent the islands back. Islanders strongly opposed it."},
+ {e:4,y:"1982",t:"March 19: South Georgia",d:"Argentine scrap-metal workers landed on South Georgia, a British island about 1,450 km east of the Falklands, and raised an Argentine flag. Tension rose quickly."},
+ {e:5,y:"Apr 2, 1982",t:"Argentina invades",d:"Argentine forces landed near Stanley in Operation Rosario. Governor Rex Hunt ordered a small force of Royal Marines to [[surrender]]. Argentina was ruled by a military [[junta]] led by General Leopoldo Galtieri. Argentina took South Georgia the next day."},
+ {e:5,y:"Apr 3, 1982",t:"UN Resolution 502",d:"The UN Security Council voted 10 to 1, with 4 abstaining, to demand that Argentina withdraw its forces."},
+ {e:5,y:"Apr 5, 1982",t:"The task force sails",d:"A British [[task force]] of more than 100 ships began sailing about 8,000 miles south. U.S. Secretary of State Alexander Haig flew between London and Buenos Aires to try [[diplomacy]], but talks failed."},
+ {e:5,y:"May 2, 1982",t:"The Belgrano is sunk",d:"The British submarine HMS <i>Conqueror</i> sank the Argentine cruiser <i>General Belgrano</i> outside Britain's [[exclusion zone]]. 323 Argentine sailors died, about half of all Argentine deaths in the war. People still argue about whether the attack was right."},
+ {e:5,y:"May 4, 1982",t:"HMS Sheffield hit",d:"An Argentine [[Exocet]] missile hit the British destroyer HMS <i>Sheffield</i>. Twenty crew died."},
+ {e:5,y:"May 21, 1982",t:"Landing at San Carlos",d:"About 4,000 British troops made an [[amphibious landing]] at San Carlos. Argentine pilots attacked ships for days. Sailors called the water “Bomb Alley.”"},
+ {e:5,y:"May 28, 1982",t:"Goose Green",d:"British paratroopers fought the first big land battle at Goose Green and Darwin. Their commander, Lieutenant Colonel H. Jones, was killed. The Argentine force surrendered on May 29."},
+ {e:5,y:"June 8, 1982",t:"Disaster at Fitzroy",d:"Argentine jets bombed the landing ships <i>Sir Galahad</i> and <i>Sir Tristram</i>. Forty-eight men died on <i>Sir Galahad</i>, including 32 Welsh Guards. It was Britain's worst single loss of the war."},
+ {e:5,y:"June 14, 1982",t:"Argentina surrenders",d:"After night battles on the hills around Stanley, Argentine commander General Mario Menéndez surrendered to British Major General Jeremy Moore. The war lasted 74 days. 649 Argentine military personnel, 255 British personnel and 3 Falkland Islanders died."},
+ {e:6,y:"June 1982",t:"Galtieri falls",d:"General Galtieri resigned on June 17, 1982. The defeat weakened the military government in Argentina."},
+ {e:6,y:"1983",t:"Democracy returns to Argentina; citizenship for Islanders",d:"Argentines elected Raúl Alfonsín, who became president on December 10, 1983, ending military rule. In Britain, a 1983 law made Falkland Islanders full British citizens."},
+ {e:6,y:"1990",t:"Diplomatic relations restored",d:"After talks in Madrid on February 14 and 15, 1990, Britain and Argentina restored diplomatic relations. They agreed to keep the sovereignty question to one side so they could cooperate."},
+ {e:6,y:"1994",t:"Argentina's constitution",d:"Argentina's new constitution says recovering the islands, while respecting the way of life of their inhabitants and following international law, is a permanent goal of the Argentine people."},
+ {e:6,y:"1999",t:"Flights resume",d:"A 1999 agreement between Britain and Argentina restored air links between Argentina and the islands."},
+ {e:6,y:"2017 to 2021",t:"Naming the unknown soldiers",d:"Both countries asked the International Committee of the Red Cross (ICRC) to identify Argentine soldiers buried as “known only to God” at Darwin cemetery. Using DNA from families, the ICRC identified 115 soldiers in its first project and 6 more later."},
+ {e:7,y:"2013",t:"The referendum",d:"On March 10 and 11, 2013, Islanders held a [[referendum]]. The question: should the islands keep their status as a British Overseas Territory? On a 92% turnout, 1,513 voted yes and 3 voted no (99.8% yes). Argentina said it did not recognize the vote, because it sees the Islanders as a population placed there by Britain."},
+ {e:8,y:"2021",t:"The census",d:"The 2021 census counted 3,662 usual residents. Most live in Stanley. People from many countries live there, but most identify as Falkland Islander or British."},
+ {e:8,y:"2023",t:"Agreement dropped",d:"Argentina withdrew from a 2016 cooperation agreement with Britain."},
+ {e:8,y:"2026",t:"The dispute heats up again",d:"In September 2026, Argentine President Javier Milei restated Argentina's claim at home and at the UN. Argentina moved to punish companies working on Sea Lion, an oil field about 130 miles north of the islands. U.S. President Donald Trump said the U.S. was reviewing its position. Argentina asked [[ITLOS]] to stop the oil project. On November 28, 2026, the tribunal said no, 18 to 3, because the case was really about sovereignty. Islanders said they want to stay British."}
+];
+let curEra = 0, curEv = 0;
+const track = document.getElementById("track");
+const chips = document.getElementById("eraChips");
+function eraOf(id){ return ERAS.find(x=>x.id===id); }
+function renderChips(){
+  chips.innerHTML = `<button class="chip ${curEra===0?"on":""}" style="--c:var(--ink)" data-era="0">All eras</button>` +
+    ERAS.map(x=>`<button class="chip ${curEra===x.id?"on":""}" style="--c:${x.c}" data-era="${x.id}">${x.name}</button>`).join("");
+}
+function visible(){ return EV.map((v,i)=>({...v,i})).filter(v=>curEra===0||v.e===curEra); }
+function renderTrack(){
+  track.innerHTML = visible().map(v=>`<button class="tdot ${v.i===curEv?"sel":""}" role="listitem" style="--c:${eraOf(v.e).c}" data-i="${v.i}">${v.y}<small>${eraOf(v.e).name}</small></button>`).join("");
+  const s = track.querySelector(".sel"); if(s) s.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+  const v = EV[curEv], er = eraOf(v.e), det = document.getElementById("tDetail");
+  det.style.setProperty("--c", er.c);
+  det.innerHTML = `<div class="era">${er.name}</div><h3>${v.y}: ${v.t}</h3><p>${gl(v.d)}</p>`;
+  const list = visible(), pos = list.findIndex(x=>x.i===curEv);
+  document.getElementById("tPrev").disabled = pos<=0;
+  document.getElementById("tNext").disabled = pos>=list.length-1;
+}
+chips.addEventListener("click", e=>{ const b=e.target.closest("[data-era]"); if(!b) return; curEra=+b.dataset.era; const l=visible(); if(!l.some(x=>x.i===curEv)) curEv=l[0].i; renderChips(); renderTrack(); });
+track.addEventListener("click", e=>{ const b=e.target.closest("[data-i]"); if(!b) return; curEv=+b.dataset.i; renderTrack(); });
+document.getElementById("tPrev").onclick=()=>{ const l=visible(),p=l.findIndex(x=>x.i===curEv); if(p>0){curEv=l[p-1].i;renderTrack();} };
+document.getElementById("tNext").onclick=()=>{ const l=visible(),p=l.findIndex(x=>x.i===curEv); if(p<l.length-1){curEv=l[p+1].i;renderTrack();} };
+renderChips(); renderTrack();
+
+/* ---------- Map ---------- */
+const VIEWS = {
+  A:{lon0:-82,lon1:-8,lat1:2,lat0:-58,W:800},
+  B:{lon0:-61.6,lon1:-57.3,lat1:-51.1,lat0:-52.5,W:800}
+};
+const merc = lat => Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360));
+function proj(lon,lat,v){
+  const k = v.W / ((v.lon1-v.lon0)*Math.PI/180);
+  return [ (lon-v.lon0)/(v.lon1-v.lon0)*v.W, (merc(v.lat1)-merc(lat))*k ];
+}
+function vH(v){ const k=v.W/((v.lon1-v.lon0)*Math.PI/180); return (merc(v.lat1)-merc(v.lat0))*k; }
+const SAM = [[-50,0.5],[-48.5,-1.2],[-46,-1],[-44.3,-2.5],[-41.8,-2.9],[-38.5,-3.7],[-37,-4.9],[-35.2,-5.5],[-34.8,-7.5],[-35.1,-9],[-36.4,-10.5],[-37.3,-11.6],[-38.5,-13],[-39,-14.8],[-38.9,-17],[-39.7,-19],[-40.3,-20.3],[-41,-22],[-42,-22.9],[-43.2,-23],[-44.7,-23.4],[-46.4,-24],[-48,-25.5],[-48.6,-27.5],[-48.8,-28.6],[-50,-30],[-51,-31.3],[-52.2,-32.2],[-53.5,-33.7],[-54.9,-34.9],[-56.2,-34.9],[-57.8,-34.4],[-58.5,-34.5],[-57.6,-35.3],[-56.7,-36.3],[-57.5,-38],[-59,-38.7],[-61,-39],[-62.3,-38.9],[-62,-39.8],[-62.3,-40.6],[-63.8,-41.2],[-65,-40.8],[-65,-42],[-63.6,-42.6],[-64.5,-42.9],[-65,-43.3],[-65.3,-44.5],[-66.5,-45],[-67.5,-45.9],[-67,-46.6],[-65.9,-47.8],[-67.6,-49.3],[-68.6,-50.2],[-69.1,-51],[-69.2,-51.6],[-68.4,-52.3],[-69.5,-52.5],[-70.9,-53.1],[-71.3,-53.9],[-72.5,-53.4],[-73.5,-52.5],[-74.5,-51],[-75,-49],[-74.5,-47],[-75.5,-46.5],[-74,-45],[-73.5,-43.5],[-74,-42],[-73.6,-40],[-73.4,-38],[-72.6,-36],[-71.6,-33],[-71.5,-30],[-71.2,-28],[-70.6,-25],[-70.3,-21],[-70.3,-18.5],[-72,-17],[-75,-15.5],[-76.3,-13.5],[-77.2,-12],[-78.5,-9.5],[-79.8,-7],[-81,-5],[-80.5,-3],[-80,-1],[-80,0.5]];
+const TDF = [[-68.6,-52.6],[-68.3,-53],[-67.6,-53.8],[-66.5,-54.4],[-65.2,-54.65],[-66.5,-54.95],[-68,-54.95],[-69.5,-55.2],[-71,-55],[-72.5,-54.4],[-71.5,-53.9],[-70.5,-53.6],[-69.5,-52.9]];
+const SGE = [[-38,-54],[-37,-54],[-36.3,-54.2],[-35.8,-54.6],[-36.2,-54.8],[-37,-54.5],[-37.6,-54.3]];
+const EFK = [[-58.95,-51.25],[-58.55,-51.32],[-58.2,-51.4],[-57.85,-51.5],[-57.95,-51.58],[-57.72,-51.64],[-57.7,-51.68],[-57.85,-51.72],[-58.05,-51.75],[-58.2,-51.8],[-58.4,-51.86],[-58.7,-51.85],[-58.85,-51.8],[-58.6,-51.93],[-58.45,-52.1],[-58.6,-52.28],[-59,-52.38],[-59.35,-52.25],[-59.25,-52.05],[-59.08,-51.9],[-59.15,-51.7],[-59.1,-51.52],[-59.25,-51.42],[-59.2,-51.3]];
+const WFK = [[-60.6,-51.42],[-60.1,-51.47],[-59.75,-51.45],[-59.45,-51.52],[-59.4,-51.62],[-59.48,-51.75],[-59.65,-51.92],[-60,-52.05],[-60.45,-52.2],[-60.9,-52.25],[-61.25,-52.1],[-61.35,-51.85],[-61.15,-51.68],[-61.2,-51.5],[-60.9,-51.42]];
+const SAU = [[-60.35,-51.3],[-60,-51.28],[-59.95,-51.36],[-60.2,-51.4],[-60.4,-51.37]];
+const CAT = {
+  city:{c:"#1E2B38",n:"Town or city"}, war:{c:"#B5532E",n:"1982 war site"}, hist:{c:"#8C6A4A",n:"Early history"}, today:{c:"#2F6F8F",n:"Today"}
+};
+const PLACES = [
+ {id:"stanley",n:"Stanley",lon:-57.8589,lat:-51.6921,v:"AB",cat:"city",d:"Capital of the Falkland Islands. Most Islanders live here. Argentine forces held it from April 2 to June 14, 1982. Argentina calls it Puerto Argentino.",lx:8,ly:-8},
+ {id:"london",n:"London",lon:-0.1276,lat:51.5072,v:"",cat:"city",d:"Capital of the United Kingdom."},
+ {id:"ba",n:"Buenos Aires",lon:-58.3816,lat:-34.6037,v:"A",cat:"city",d:"Capital of Argentina. In 1982 crowds gathered here when the invasion was announced and again when the war was lost.",lx:-100,ly:4},
+ {id:"rg",n:"Río Gallegos",lon:-69.2168,lat:-51.623,v:"A",cat:"city",d:"Argentine city on the mainland. Argentine air force jets flew from southern bases like this one to attack British ships.",lx:-96,ly:-6},
+ {id:"ush",n:"Ushuaia",lon:-68.303,lat:-54.8019,v:"A",cat:"city",d:"Argentine city in Tierra del Fuego. The Belgrano sailed from here on April 26, 1982. In 2026 Argentina said it would resume work on a naval base here.",lx:-70,ly:16},
+ {id:"asc",n:"Ascension Island",lon:-14.3937,lat:-7.9696,v:"A",cat:"war",d:"A British island near the equator. In 1982 it was the main stopping point for the task force. Vulcan bombers flew from here to attack Stanley airfield.",lx:-60,ly:-12},
+ {id:"sg",n:"South Georgia",lon:-36.5092,lat:-54.2811,v:"A",cat:"war",d:"A British island far east of the Falklands. Argentina seized it on April 3, 1982. British forces took it back on April 25 (Operation Paraquet).",lx:-40,ly:22},
+ {id:"belg",n:"Belgrano sinking (approx.)",lon:-61.53,lat:-55.4,v:"A",cat:"war",d:"Approximate spot where HMS Conqueror sank the General Belgrano on May 2, 1982. 323 Argentine sailors died. The ship was outside the British exclusion zone.",lx:10,ly:16},
+ {id:"sealion",n:"Sea Lion oil field (approx.)",lon:-59.3,lat:-49.8,v:"A",cat:"today",d:"An oil field about 130 miles north of the islands. In 2026 it became the center of a new argument between Argentina and Britain.",lx:10,ly:-8},
+ {id:"sancarlos",n:"San Carlos",lon:-59.042,lat:-51.505,v:"B",cat:"war",d:"British troops landed here on May 21, 1982. Argentine air attacks sank or damaged many ships in the water nearby, called “Bomb Alley.”",lx:10,ly:-8},
+ {id:"gg",n:"Goose Green & Darwin",lon:-58.967,lat:-51.817,v:"B",cat:"war",d:"Site of the first major land battle, May 28 to 29, 1982. The Argentine military cemetery is near Darwin.",lx:-150,ly:4},
+ {id:"fitz",n:"Fitzroy",lon:-58.23,lat:-51.78,v:"B",cat:"war",d:"On June 8, 1982, Argentine jets bombed the landing ships Sir Galahad and Sir Tristram nearby. 48 men died on Sir Galahad.",lx:6,ly:20},
+ {id:"kent",n:"Mount Kent",lon:-58.11,lat:-51.68,v:"B",cat:"war",d:"High ground taken by British forces on May 30, 1982. From here they could look toward Stanley.",lx:-84,ly:5},
+ {id:"hills",n:"Hills around Stanley",lon:-57.99,lat:-51.675,v:"B",cat:"war",d:"Mount Longdon, Two Sisters and Mount Harriet were attacked on the night of June 11 to 12. Tumbledown, Wireless Ridge and Mount William followed on June 13 to 14. These fierce night battles ended the war.",lx:-30,ly:-16},
+ {id:"plouis",n:"Port Louis",lon:-58.13,lat:-51.545,v:"B",cat:"hist",d:"The first settlement, founded by the French in 1764. Spain renamed it Puerto Soledad. Vernet's settlement and the 1833 British return happened here.",lx:-40,ly:-12},
+ {id:"pegmont",n:"Port Egmont",lon:-60.05,lat:-51.35,v:"B",cat:"hist",d:"The British base on Saunders Island, built in 1766. Spain forced the British out in 1770. Britain left for good in 1774.",lx:8,ly:-8},
+ {id:"phoward",n:"Port Howard",lon:-59.516,lat:-51.616,v:"B",cat:"hist",d:"John Strong is believed to have landed near here in 1690, the first recorded landing. In 1982 an Argentine garrison was based here.",lx:-102,ly:4},
+ {id:"mpa",n:"Mount Pleasant",lon:-58.45,lat:-51.82,v:"B",cat:"today",d:"A British military air base built after the war. It is also the islands' main airport today.",lx:-60,ly:22}
+];
+const DISTS = [["stanley","london"],["stanley","ba"],["stanley","rg"],["stanley","ush"],["stanley","asc"],["asc","london"],["stanley","sg"],["sancarlos","stanley"],["gg","stanley"],["belg","stanley"]];
+function hav(a,b){ const R=6371, r=x=>x*Math.PI/180; const dl=r(b.lat-a.lat), dn=r(b.lon-a.lon);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const P = id => PLACES.find(p=>p.id===id);
+let curView="A", selPlace=null;
+const svg = document.getElementById("svgmap");
+function poly(pts,v){ return pts.map((p,i)=>{const [x,y]=proj(p[0],p[1],v);return (i?"L":"M")+x.toFixed(1)+","+y.toFixed(1);}).join("")+"Z"; }
+function drawMap(){
+  const v=VIEWS[curView], H=vH(v);
+  svg.setAttribute("viewBox",`0 0 ${v.W} ${H.toFixed(0)}`);
+  let s="";
+  // graticule
+  const step = curView==="A"?10:0.5;
+  for(let lon=Math.ceil(v.lon0/step)*step; lon<=v.lon1; lon+=step){ const [x]=proj(lon,v.lat0,v); s+=`<line class="grat" x1="${x}" y1="0" x2="${x}" y2="${H}"/>`; }
+  for(let lat=Math.ceil(v.lat0/step)*step; lat<=v.lat1; lat+=step){ const [,y]=proj(v.lon0,lat,v); s+=`<line class="grat" x1="0" y1="${y}" x2="${v.W}" y2="${y}"/>`; }
+  [SAM,TDF,SGE,EFK,WFK,SAU].forEach(pp=>{ s+=`<path class="land" d="${poly(pp,v)}"/>`; });
+  if(curView==="A"){
+    const [ax,ay]=proj(-14.3937,-7.9696,v); s+=`<circle cx="${ax}" cy="${ay}" r="3" fill="#EDE3CC" stroke="#9C8B67"/>`;
+    // exclusion zone circle, 200 nautical miles = 370 km around Stanley (approx radius in degrees of latitude)
+    const c=P("stanley"); const [cx,cy]=proj(c.lon,c.lat,v);
+    const rdeg = 370/111.2; const [,ty]=proj(c.lon,c.lat+rdeg,v); const [,by]=proj(c.lon,c.lat-rdeg,v);
+    const ry=(by-ty)/2; const rx = (370/(111.32*Math.cos(c.lat*Math.PI/180)))/(v.lon1-v.lon0)*v.W;
+    s+=`<ellipse cx="${cx}" cy="${(ty+by)/2}" rx="${rx}" ry="${ry}" fill="rgba(181,83,46,.08)" stroke="#B5532E" stroke-dasharray="6 4"/>`;
+    s+=`<text class="note" x="${cx+rx+4}" y="${cy+ry-6}">200-mile zone (1982)</text>`;
+    s+=`<text class="sea" x="430" y="420">SOUTH ATLANTIC OCEAN</text><text class="sea" x="150" y="200">SOUTH AMERICA</text><text class="sea" x="140" y="225" style="font-size:13px">ARGENTINA</text>`;
+    s+=`<text class="note" x="${v.W-10}" y="22" text-anchor="end">London: 12,686 km (7,883 mi) to the north-east &#8599;</text>`;
+  } else {
+    const fs=proj(-59.32,-51.78,v); s+=`<text class="sea" transform="translate(${fs[0]},${fs[1]}) rotate(-62)" text-anchor="middle" style="font-size:13px">Falkland Sound</text><text class="note" x="${proj(-60.6,-51.85,v)[0]}" y="${proj(-60.6,-51.85,v)[1]}">WEST FALKLAND</text><text class="note" x="${proj(-58.75,-51.42,v)[0]}" y="${proj(-58.75,-51.42,v)[1]}">EAST FALKLAND</text><text class="note" x="${proj(-59.1,-52.18,v)[0]}" y="${proj(-59.1,-52.18,v)[1]}">Lafonia</text>`;
+    s+=`<text class="note" x="${proj(-60.3,-51.27,v)[0]}" y="${proj(-60.3,-51.27,v)[1]-4}">Saunders Island</text>`;
+  }
+  PLACES.filter(p=>p.v.includes(curView)).forEach(p=>{
+    const [x,y]=proj(p.lon,p.lat,v); const c=CAT[p.cat].c;
+    s+=`<g class="mk ${selPlace===p.id?"sel":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${x}" cy="${y}" r="${curView==="A"?7:9}" fill="${c}"/><text x="${x+(p.lx??8)}" y="${y+(p.ly??-8)}">${p.n}</text></g>`;
+  });
+  svg.innerHTML=s;
+  document.getElementById("legend").innerHTML = Object.values(CAT).map(c=>`<span><i style="background:${c.c}"></i>${c.n}</span>`).join("");
+  document.getElementById("mA").classList.toggle("on",curView==="A");
+  document.getElementById("mB").classList.toggle("on",curView==="B");
+}
+function pickPlace(id){
+  selPlace=id; const p=P(id), st=P("stanley");
+  const d = id==="stanley" ? "" : `<p><b>Distance from Stanley:</b> ${fmt(hav(p,st))} km (${fmt(hav(p,st)*0.621371)} mi)</p>`;
+  document.getElementById("mapInfo").innerHTML = `<h3>${p.n}</h3><p>${p.d}</p>${d}`;
+  drawMap();
+}
+svg.addEventListener("click",e=>{ const g=e.target.closest(".mk"); if(g) pickPlace(g.dataset.id); });
+svg.addEventListener("keydown",e=>{ const g=e.target.closest(".mk"); if(g&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); pickPlace(g.dataset.id);} });
+document.getElementById("mA").onclick=()=>{curView="A";drawMap();};
+document.getElementById("mB").onclick=()=>{curView="B";drawMap();};
+const dA=document.getElementById("dA"), dB=document.getElementById("dB");
+const opts = PLACES.map(p=>`<option value="${p.id}">${p.n}</option>`).join("");
+dA.innerHTML=opts; dB.innerHTML=opts; dA.value="stanley"; dB.value="ba";
+function updDist(){ const a=P(dA.value), b=P(dB.value), k=hav(a,b);
+  document.getElementById("dOut").textContent = a===b ? "Pick two different places." : `${fmt(k)} km  (${fmt(k*0.621371)} miles)`; }
+dA.onchange=updDist; dB.onchange=updDist; updDist();
+document.getElementById("distTable").innerHTML = "<tr><th>From</th><th>To</th><th>Kilometers</th><th>Miles</th></tr>" +
+  DISTS.map(([a,b])=>{const k=hav(P(a),P(b));return `<tr><td>${P(a).n}</td><td>${P(b).n}</td><td>${fmt(k)}</td><td>${fmt(k*0.621371)}</td></tr>`;}).join("");
+drawMap();
+
+/* ---------- 74 days ---------- */
+const PHASES = [
+ {n:"Invasion & UN response",c:"#6B6B8F",from:1,to:3},
+ {n:"Task force sails; peace talks",c:"#4F7A9A",from:4,to:23},
+ {n:"South Georgia retaken",c:"#5C8577",from:24,to:29},
+ {n:"Air and sea battles",c:"#8C6A4A",from:30,to:49},
+ {n:"Landings: “Bomb Alley”",c:"#B5532E",from:50,to:55},
+ {n:"March across East Falkland",c:"#B97E14",from:56,to:70},
+ {n:"Battles for Stanley & surrender",c:"#7A2E2E",from:71,to:74}
+];
+const DAYEV = {
+ "4-2":"Argentine forces land near Stanley (Operation Rosario). Governor Rex Hunt orders the small Royal Marines force to surrender. Argentina now holds the islands.",
+ "4-3":"Argentine forces take South Georgia. The UN Security Council passes Resolution 502 (10 for, 1 against, 4 abstaining), demanding that Argentina withdraw.",
+ "4-5":"The British task force begins to sail. The aircraft carriers Hermes and Invincible leave Portsmouth for a trip of about 8,000 miles.",
+ "4-8":"U.S. Secretary of State Alexander Haig arrives in London to try to stop a war (April 8 to 9).",
+ "4-10":"Haig meets Argentina's leader, General Galtieri, in Buenos Aires (Haig is there April 9 to 11).",
+ "4-12":"Haig returns to London for more talks (April 12 to 13).",
+ "4-15":"Haig flies back to Buenos Aires (April 15 to 19). The talks do not succeed.",
+ "4-25":"British forces retake South Georgia (Operation Paraquet). An Argentine submarine, the Santa Fe, is attacked and damaged.",
+ "4-26":"The Argentine commander on South Georgia signs a surrender.",
+ "4-30":"Britain's 200-mile total exclusion zone around the islands comes into force as the task force arrives.",
+ "5-1":"Black Buck 1: a British Vulcan bomber from Ascension Island drops 21 bombs across the Stanley runway. Sea Harrier jets attack. The first air battles take place.",
+ "5-2":"HMS Conqueror sinks the Argentine cruiser General Belgrano outside the exclusion zone. 323 Argentine sailors die. After this, Argentina's navy stays close to home.",
+ "5-4":"An Argentine Exocet missile hits HMS Sheffield. Twenty British crew die.",
+ "5-20":"The UN Secretary-General says his peace efforts have failed.",
+ "5-21":"About 4,000 British troops land at San Carlos. HMS Ardent is sunk; 22 crew die.",
+ "5-24":"HMS Antelope sinks after a bomb explodes on board.",
+ "5-25":"Argentina's national day. HMS Coventry is sunk (19 die). Two Exocets hit the cargo ship Atlantic Conveyor, which was carrying helicopters (12 die).",
+ "5-27":"British troops start the long march east from San Carlos toward Stanley.",
+ "5-28":"Battle of Goose Green begins. Lieutenant Colonel H. Jones is killed. The burning Atlantic Conveyor sinks.",
+ "5-29":"Argentine forces at Goose Green surrender. More than 1,000 Argentine soldiers become prisoners.",
+ "5-30":"British forces take Mount Kent.",
+ "6-1":"British 5th Infantry Brigade arrives at San Carlos.",
+ "6-2":"British paratroopers are flown forward to Fitzroy.",
+ "6-8":"Argentine jets bomb Sir Galahad and Sir Tristram near Fitzroy. 48 men die on Sir Galahad, including 32 Welsh Guards. It is Britain's worst single loss of the war.",
+ "6-11":"Night attacks on Mount Longdon, Two Sisters and Mount Harriet begin (June 11 to 12).",
+ "6-12":"Three Falkland Islander women, Susan Whitley, Doreen Bonner and Mary Goodwin, are killed when a British shell hits a house in Stanley. An Exocet fired from land hits HMS Glamorgan (14 die).",
+ "6-13":"Night attacks on Tumbledown, Wireless Ridge and Mount William (June 13 to 14).",
+ "6-14":"General Menéndez surrenders to Major General Jeremy Moore in Stanley. The fighting is over. Islanders now mark June 14 as Liberation Day."
+};
+const PHASE_TEXT = {
+ "Task force sails; peace talks":"The British fleet sails south and gathers at Ascension Island. Leaders try to find a peaceful deal.",
+ "South Georgia retaken":"British ships close in on the Falklands.",
+ "Air and sea battles":"Planes, ships and submarines fight around the islands. Small special forces teams scout the land.",
+ "Landings: “Bomb Alley”":"Argentine pilots attack British ships near San Carlos day after day.",
+ "March across East Falkland":"British troops cross East Falkland on foot and by helicopter, often in freezing rain and wind.",
+ "Battles for Stanley & surrender":"British forces attack the hills around Stanley at night.",
+ "Invasion & UN response":"Argentina takes control. The world reacts."
+};
+const START = new Date(1982,3,2);
+const MONTHS=["January","February","March","April","May","June"];
+const DAYS = Array.from({length:74},(_,i)=>{ const d=new Date(START); d.setDate(d.getDate()+i);
+  const n=i+1, ph=PHASES.find(p=>n>=p.from&&n<=p.to), key=`${d.getMonth()+1}-${d.getDate()}`;
+  return {n, label:`${MONTHS[d.getMonth()]} ${d.getDate()}, 1982`, ph, ev:DAYEV[key]}; });
+let curDay=1;
+document.getElementById("phaseLegend").innerHTML = PHASES.map(p=>`<span><i style="background:${p.c}"></i>${p.n}</span>`).join("");
+const dg=document.getElementById("dayGrid");
+function renderDays(){
+  dg.innerHTML = DAYS.map(d=>`<button class="day ${d.ev?"key":""} ${d.n===curDay?"sel":""}" style="--c:${d.ph.c}" data-n="${d.n}" aria-label="Day ${d.n}, ${d.label}">${d.n}</button>`).join("");
+  const d=DAYS[curDay-1], det=document.getElementById("dayDetail");
+  det.style.setProperty("--c", d.ph.c);
+  det.innerHTML = `<div class="era">Day ${d.n} of 74</div><h3>${d.label}</h3><span class="phase" style="--c:${d.ph.c}">${d.ph.n}</span><p>${d.ev || PHASE_TEXT[d.ph.n] + " No single major event is listed for this day."}</p>`;
+  document.getElementById("daySlider").value=curDay;
+  document.getElementById("dPrev").disabled = curDay===1; document.getElementById("dNext").disabled = curDay===74;
+}
+dg.addEventListener("click",e=>{const b=e.target.closest("[data-n]"); if(b){curDay=+b.dataset.n; renderDays();}});
+document.getElementById("daySlider").oninput=e=>{curDay=+e.target.value; renderDays();};
+document.getElementById("dPrev").onclick=()=>{ if(curDay>1){curDay--;renderDays();} };
+document.getElementById("dNext").onclick=()=>{ if(curDay<74){curDay++;renderDays();} };
+renderDays();
+
+/* ---------- Perspectives ---------- */
+const VIEWS3 = [
+ {k:"uk",n:"Britain",c:"var(--uk)",h:[
+  ["Main argument","The people who live on the islands have the right to [[self-determination]], which is part of the UN Charter. Britain says it claimed the islands in 1765 and has run them without a break since 1833, except during the 1982 occupation. No people lived there before Europeans came, so Britain says no one was pushed off the land."],
+  ["How Britain remembers 1982","As defending British citizens against an invasion by a military [[dictatorship]]. The task force sailed about 8,000 miles. 255 British service members and civilians with the task force died. The victory made Prime Minister Margaret Thatcher more popular."],
+  ["What Britain wants now","No talks about sovereignty unless the Islanders want them. Britain says Islanders may develop their own resources, such as fishing and oil."]]},
+ {k:"ar",n:"Argentina",c:"var(--ar)",h:[
+  ["Main argument","Argentina says it inherited the islands from Spain when it became independent in 1816. It points to Spain's rule from 1767 to 1811, Jewett's claim in 1820 and Vernet's government in 1829. It says Britain took the islands by force in 1833. The islands sit on Argentina's [[continental shelf]], about 480 km (300 miles) from its coast. Argentina stresses [[territorial integrity]] and says self-determination does not apply, because it sees the Islanders as people brought in by Britain."],
+  ["How Argentina remembers 1982","Many Argentines blame the military [[junta]] for starting a war it could not win. At the same time, the cause is still very popular, and the soldiers, many of them young [[conscript|conscripts]], are honored as heroes. Every April 2, Argentina holds ceremonies for its [[veteran|veterans]] and its 649 dead. The sinking of the Belgrano, with 323 deaths, is remembered with deep sorrow."],
+  ["What Argentina wants now","Talks about sovereignty, as UN Resolution 2065 asked. Its 1994 constitution calls recovering the islands, while respecting the Islanders' way of life and international law, a permanent goal. In 2026 President Milei restated the claim and took legal action over oil drilling."]]},
+ {k:"fi",n:"Falkland Islanders",c:"var(--fi)",h:[
+  ["Main argument","Islanders, sometimes called [[Kelper|Kelpers]], say this is their home and they should decide its future. Many families have lived there for generations, some since the 1800s. In the 2013 referendum, 99.8% of voters chose to stay a British Overseas Territory."],
+  ["How Islanders remember 1982","As 74 days of living under occupation by soldiers who did not speak their language. Three Islander women died. Islanders celebrate June 14 as Liberation Day."],
+  ["What Islanders want now","To govern themselves through their own elected [[Legislative Assembly]], to stay British, and to build their economy through fishing, farming, tourism and possibly oil. In September 2026, the Assembly's chair called Argentina's renewed claims “nothing new.”"]]}
+];
+let curV=0;
+function renderViews(){
+  document.getElementById("vTabs").innerHTML = VIEWS3.map((v,i)=>`<button class="${i===curV?"on":""}" style="--c:${v.c}" data-v="${i}" role="tab" aria-selected="${i===curV}">${v.n}</button>`).join("");
+  const v=VIEWS3[curV], p=document.getElementById("vPanel"); p.style.setProperty("--c",v.c);
+  p.innerHTML = `<h3 style="color:${v.c}">The view from ${v.n==="Britain"?"Britain":v.n==="Argentina"?"Argentina":"the islands"}</h3>` + v.h.map(([t,x])=>`<h4>${t}</h4><p>${gl(x)}</p>`).join("");
+}
+document.getElementById("vTabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]"); if(b){curV=+b.dataset.v; renderViews();}});
+renderViews();
+document.getElementById("common").innerHTML = gl(`<h3>Common ground</h3><p>Even while they disagree, the two countries have worked together. They restored [[diplomacy|diplomatic]] relations in 1990. They asked the Red Cross to identify Argentine soldiers buried without names at Darwin cemetery, and 121 have now been named. Families on every side still mourn the 907 people who died in 1982.</p>`);
+
+/* ---------- Quiz ---------- */
+const QZ = [
+ {q:"What is the Spanish name for the Falkland Islands?",o:["Islas Malvinas","Islas Canarias","Tierra del Fuego","Islas Georgias"],a:0,x:"Islas Malvinas comes from the French name Îles Malouines."},
+ {q:"Where does the name “Malvinas” come from?",o:["A Spanish king","Sailors from Saint-Malo, France","A native word for “windy”","An Argentine general"],a:1,x:"Bougainville's French settlers named the islands after the port of Saint-Malo."},
+ {q:"Who made the first recorded landing on the islands, in 1690?",o:["John Davis","Luis Vernet","John Strong","Louis de Bougainville"],a:2,x:"John Strong landed in 1690 and named Falkland Sound after Viscount Falkland."},
+ {q:"Which country built the first settlement, in 1764?",o:["Britain","Spain","Argentina","France"],a:3,x:"France founded Port Saint Louis in 1764. It handed the colony to Spain in 1767."},
+ {q:"What happened in January 1833?",o:["Argentina declared independence","A British warship arrived and the Argentine garrison left","The first sheep arrived","Spain sold the islands to Britain"],a:1,x:"HMS Clio arrived on January 2, 1833. Argentina still calls this an illegal seizure."},
+ {q:"What did UN Resolution 2065 (1965) ask Britain and Argentina to do?",o:["Go to war","Split the islands in half","Hold peaceful talks","Hand the islands to the UN"],a:2,x:"It asked both countries to negotiate peacefully, keeping in mind the interests of the Islanders."},
+ {q:"How many days did the 1982 war last?",o:["14","74","100","365"],a:1,x:"From April 2 to June 14, 1982: 74 days."},
+ {q:"Where did British troops land on May 21, 1982?",o:["Stanley","San Carlos","Ushuaia","Ascension Island"],a:1,x:"About 4,000 troops landed at San Carlos on East Falkland."},
+ {q:"About how many people died in the war?",o:["About 90","About 907","About 9,000","About 90,000"],a:1,x:"649 Argentine military personnel, 255 British personnel and 3 Islanders: 907 in total."},
+ {q:"In the 2013 referendum, what share of voters chose to stay a British Overseas Territory?",o:["51%","75%","92%","99.8%"],a:3,x:"1,513 voted yes and 3 voted no. (92% was the turnout, the share of voters who took part.)"}
+];
+let qi=0, score=0, answered=false;
+function renderQ(){
+  const c=document.getElementById("qCard");
+  document.getElementById("qBar").style.width = (qi/QZ.length*100)+"%";
+  if(qi>=QZ.length){
+    const msg = score===10?"Perfect! You are a Falklands/Malvinas expert.":score>=7?"Great work!":score>=4?"Good start. Explore the timeline and try again.":"Keep exploring the site, then try again.";
+    c.innerHTML = `<h3>Your score: ${score} out of 10</h3><p>${msg}</p><button class="btn" id="qRe">Try again</button>`;
+    document.getElementById("qRe").onclick=()=>{qi=0;score=0;renderQ();}; return;
+  }
+  const q=QZ[qi]; answered=false;
+  c.innerHTML = `<div class="era">Question ${qi+1} of 10 &middot; Score: ${score}</div><h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join("")}</div><div class="fb" id="qFb" aria-live="polite"></div><button class="btn" id="qNext" style="display:none">${qi===QZ.length-1?"See my score":"Next question"}</button>`;
+  c.querySelector(".opts").onclick=e=>{ const b=e.target.closest("[data-o]"); if(!b||answered) return; answered=true;
+    const pick=+b.dataset.o, ok=pick===q.a; if(ok) score++;
+    c.querySelectorAll(".opt").forEach((x,i)=>{ if(i===q.a) x.classList.add("right"); else if(i===pick) x.classList.add("wrong"); });
+    const fb=document.getElementById("qFb"); fb.style.color = ok?"#2E7D4F":"#B5532E";
+    fb.textContent = (ok?"Correct! ":"Not quite. ")+q.x;
+    const n=document.getElementById("qNext"); n.style.display="inline-block"; n.onclick=()=>{qi++;renderQ();}; n.focus(); };
+}
+renderQ();
+
+/* ---------- Glossary list ---------- */
+document.getElementById("glList").innerHTML = Object.keys(GLOSS).sort((a,b)=>a.localeCompare(b)).map(k=>`<div><dt>${k}</dt><dd>${GLOSS[k]}</dd></div>`).join("");
+
+/* ---------- Sources ---------- */
+const SRC = [
+ ["Imperial War Museums. “A Short History of the Falklands Conflict.”","https://www.iwm.org.uk/history/a-short-history-of-the-falklands-conflict"],
+ ["Imperial War Museums. “Falklands Conflict.”","https://www.iwm.org.uk/history/cold-war/falklands-conflict"],
+ ["UK Parliament, Hansard. Written answers on task force casualties, 6 July 1982.","https://api.parliament.uk/historic-hansard/written-answers/1982/jul/06/falkland-islands-2"],
+ ["UK Parliament, Hansard. Written answers listing those killed, 21 June 1982.","https://api.parliament.uk/historic-hansard/written-answers/1982/jun/21/falkland-islands-2"],
+ ["House of Commons Library. “UK-Argentina Tensions on the Falklands Islands and Oil 2026.” CBP-12216, 2026.","https://commonslibrary.parliament.uk/research-briefings/cbp-12216/"],
+ ["United Nations General Assembly. Resolution 2065 (XX), 16 Dec. 1965.","https://digitallibrary.un.org/record/203558"],
+ ["United Nations Security Council. Resolution 502 (1982), 3 Apr. 1982.","https://digitallibrary.un.org/record/34455"],
+ ["Falkland Islands Government. “Our History.”","https://www.falklands.gov.fk/ourhistory"],
+ ["Falkland Islands Government. “About” (2021 census).","https://www.gov.fk/about/"],
+ ["Falkland Islands National Archives. “1982.”","https://nationalarchives.gov.fk/1982"],
+ ["Falkland Islands Museum. “Early History.”","https://falklands-museum.com/early-history"],
+ ["Dictionary of Falklands Biography. “Strong, John.”","https://www.falklandsbiographies.org/biographies/strong_john"],
+ ["Dictionary of Falklands Biography. “Onslow, John James.”","https://www.falklandsbiographies.org/biographies/onslow_john"],
+ ["Gobierno de Argentina. “Malvinas 44 años: el hundimiento del ARA General Belgrano.”","https://www.argentina.gob.ar/node/500096"],
+ ["Gobierno de Argentina. Documents on 3 January 1833.","https://www.argentina.gob.ar/node/349169"],
+ ["Cámara de Diputados de la Nación (Argentina). National Constitution: Temporary Provisions (English).","https://www4.diputados.gov.ar/_congreso_2016_/constitucionDispTransitorias_ingles.php"],
+ ["International Committee of the Red Cross. “Falkland Islands (Malvinas): ICRC Presents Final Report.”","https://www.icrc.org/en/document/falkland-islands-malvinas-icrc-presents-final-report-six-argentine-soldiers-identified"],
+ ["Royal Navy. “Tragedy at Bluff Cove.” 8 June 2021.","https://www.royalnavy.mod.uk/news/2021/june/08/20210608-sir-galahad"],
+ ["U.S. Department of State, Office of the Historian. “Crisis in the South Atlantic.”","https://history.state.gov/milestones/1981-1988/south-atlantic"],
+ ["U.S. Department of State, Office of the Historian. “Travels of Secretary Alexander Meigs Haig.”","https://history.state.gov/departmenthistory/travels/secretary/haig-alexander-meigs"],
+ ["Central Intelligence Agency. “Falkland Islands (Islas Malvinas).” The World Factbook.","https://www.cia.gov/the-world-factbook/countries/falkland-islands-islas-malvinas/summaries"],
+ ["RAF Museum. “British Military Aviation in 1982.”","https://rafmuseum.org.uk/research/research-enquiries/history-of-aviation-timeline/british-military-aviation/1982-2"],
+ ["National Geographic. “The Improbable Falklands War Still Resonates Decades Later.”","https://www.nationalgeographic.com/history/article/falklands-war-history-and-legacy"],
+ ["NPR. “Argentina Escalates Falklands Dispute with the U.K.” 4 Sept. 2026.","https://www.npr.org/2026/09/04/g-s1-141945/milei-escalates-falklands-dispute"],
+ ["Al Jazeera. “What's the Falklands Oil Project at the Heart of Latest UK-Argentina Spat?” 11 Nov. 2026.","https://www.aljazeera.com/news/2026/11/11/whats-the-falklands-oil-project-at-the-heart-of-latest-uk-argentina-spat"],
+ ["MercoPress. “Clear Message to Argentina: 99.8% of Falkland Islanders Want to Stay British.” 12 Mar. 2013.","https://en.mercopress.com/2013/03/12/clear-message-to-argentina-99.8-of-falkland-islanders-want-to-stay-british"],
+ ["Willetts, Peter. “A Report on the Referendum on the Political Status of the Falkland Islands.” South Atlantic Council, 2013.","https://www.staff.city.ac.uk/p.willetts/SAC/OP/AB-OP12.HTM"],
+ ["Wikipedia. “Falklands War.” (Used only to find leads; facts checked elsewhere.)","https://en.wikipedia.org/wiki/Falklands_War"]
+];
+document.getElementById("srcList").innerHTML = SRC.map(([t,u])=>`<li>${t} <a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join("");
+const DIS = [
+ "Who saw the islands first: some say Spanish sailors in the 1500s, others John Davis in 1592.",
+ "Argentine deaths: most sources say 649; a few say 655.",
+ "Belgrano deaths: most say 323; a few say 321.",
+ "Fitzroy, June 8: 48 died on Sir Galahad, but totals for the whole day range from about 50 to 56 depending on what is counted.",
+ "Number of islands: about 778 in some sources, about 200 in the CIA World Factbook. It depends on how small an island must be to count.",
+ "How many people lived at Port Louis in 1833 and how many were made to leave. British and Argentine historians disagree.",
+ "Surrender time and date: the document says 23:59 Zulu (London time) on June 14, which was evening in Stanley; one source says June 15.",
+ "Galtieri's resignation: most sources say June 17, 1982; some say June 18."
+];
+document.getElementById("disagree").innerHTML = DIS.map(d=>`<li>${d}</li>`).join("");
+</script>
+</body>
+</html>
